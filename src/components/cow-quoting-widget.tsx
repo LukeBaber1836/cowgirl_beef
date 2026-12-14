@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "./ui/button";
-import { toast } from "sonner";
 import Image from "next/image";
 
 const BEEF_PACKAGES = {
@@ -70,6 +69,15 @@ const BEEF_PACKAGES = {
     skirtSteak: "4 (~8-12 lbs)",
   },
 } as const;
+
+const CONTACT_EMAIL = "rachel@cowgirlbeefetx.com";
+
+// Opens the visitor's email app with a waitlist request for the chosen package.
+function waitlistHref(packageName: string) {
+  const subject = `Waitlist: ${packageName} of beef`;
+  const body = `Hi Rachel,\n\nPlease add me to the waitlist for a ${packageName} of beef.\n\nName:\nPhone:\n\nThanks!`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function CowQuotingWidget() {
   const [selectedPackage, setSelectedPackage] = useState(0); // 0 = quarter, 1 = half, 2 = whole
@@ -344,18 +352,16 @@ export default function CowQuotingWidget() {
             </div>
           </AnimatePresence>
 
+          <p className="mt-6 text-center text-lg">
+            Sold out for now. Join the waitlist and we&apos;ll email you when
+            beef is ready.
+          </p>
           <Button
+            asChild
             variant={"secondary"}
-            className="mt-6 w-[300px] mx-auto"
-            onClick={() =>
-              toast.custom(() => (
-                <a className="text-primary bg-background p-3 rounded-md ring-background ring-2 ring-offset-2 ring-offset-primary shadow-xl shadow-black">
-                  Sorry, we are out of stock! 🐮
-                </a>
-              ))
-            }
+            className="mt-4 w-[300px] mx-auto"
           >
-            Buy Now
+            <a href={waitlistHref(currentPackage.name)}>Join the Waitlist</a>
           </Button>
         </motion.div>
       </div>
