@@ -109,10 +109,12 @@ export default function Home() {
             muted
             loop
             playsInline
-            poster="/images/hero_poster.png"
+            preload="auto"
+            aria-hidden="true"
+            poster="/images/hero_poster.jpg"
             className="w-full min-h-[700px] sm:h-screen object-cover -z-10"
           >
-            <source src="videos/hero_video.mp4" type="video/mp4" />
+            <source src="/videos/hero_video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
 
@@ -154,7 +156,7 @@ export default function Home() {
                     ease: "easeInOut",
                     delay: 0.1,
                   }}
-                  className="text-[50px] min-w-[500px] pb-10 md:pb-0 lg:text-[100px] text-center font-light text-background"
+                  className="text-[50px] whitespace-nowrap pb-10 md:pb-0 lg:text-[100px] text-center font-light text-background"
                 >
                   Cowgirl Beef
                 </motion.h1>
@@ -458,6 +460,7 @@ export default function Home() {
                   className="text-primary hover:text-secondary transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Cowgirl Beef on Instagram"
                 >
                   <BsInstagram className="size-10 hover:scale-105 duration-300 ease-in-out" />
                 </Link>

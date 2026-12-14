@@ -22,9 +22,9 @@ import Logo from "./ui/svg_components/logo";
 
 const navigation = [
   { name: "Home", href: "/" },
-  { name: "About", href: "#about" },
-  { name: "Beef", href: "#products" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/#about" },
+  { name: "Beef", href: "/#products" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Header() {
@@ -35,16 +35,20 @@ export default function Header() {
         <section className="flex justify-start items-center col-span-1">
           <Drawer direction="left">
             <DrawerTrigger asChild>
-              <div className="flex flex-col items-center space-y-3 p-2 cursor-pointer group">
-                <div className="w-15 h-1 bg-primary rounded-lg group-hover:-translate-x-2 duration-300 group-hover:shadow-xl shadow-black ease-in-out"></div>
-                <div className="w-15 h-1 bg-primary rounded-lg group-hover:translate-x-2 duration-300 group-hover:shadow-xl ease-in-out"></div>
-              </div>
+              <button
+                type="button"
+                aria-label="Open menu"
+                className="flex flex-col items-center space-y-3 p-2 cursor-pointer group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span className="block w-15 h-1 bg-primary rounded-lg group-hover:-translate-x-2 group-focus-visible:-translate-x-2 duration-300 group-hover:shadow-xl shadow-black ease-in-out"></span>
+                <span className="block w-15 h-1 bg-primary rounded-lg group-hover:translate-x-2 group-focus-visible:translate-x-2 duration-300 group-hover:shadow-xl ease-in-out"></span>
+              </button>
             </DrawerTrigger>
-            <DrawerContent>
+            <DrawerContent aria-describedby={undefined}>
               <div className="mx-auto w-full max-w-sm">
                 <DrawerHeader>
                   <DrawerTitle className="flex justify-center">
-                    <Link href={"/"}>
+                    <Link href={"/"} aria-label="Cowgirl Beef home">
                       <Logo fill="hsl(7, 68%, 26%, 100%)" className="size-28" />
                     </Link>
                   </DrawerTitle>
@@ -84,7 +88,7 @@ export default function Header() {
             }}
             className="hidden xl:block h-[2px] lg:w-30 w-[30px] bg-secondary"
           />
-          <Link href="/">
+          <Link href="/" aria-label="Cowgirl Beef home">
             <Logo fill="hsl(7, 68%, 26%, 100%)" className="size-18 mx-8" />
           </Link>
           <motion.div
@@ -114,9 +118,9 @@ export default function Header() {
             <BsDash className="text-primary size-5" />
           </div>
 
-          <Link href="#contact">
-            <Button className="px-8">Contact</Button>
-          </Link>
+          <Button asChild className="px-8">
+            <Link href="/#contact">Contact</Link>
+          </Button>
         </section>
       </nav>
     </header>

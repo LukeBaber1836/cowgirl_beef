@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Galdeano, Instrument_Serif, Fragment_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
@@ -23,7 +23,14 @@ const fragmentMono = Fragment_Mono({
   weight: ["400"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#7e0f0f",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cowgirlbeefetx.com"),
   title: "Cowgirl Beef ETX | Premium Grass-Fed Beef | Bullard, Texas",
   description:
     "Premium grass-fed beef raised by a cowgirl in Bullard, Texas. Pasture-raised, grain-finished cattle with no hormones or antibiotics. Fresh, local beef delivery in East Texas.",
@@ -33,7 +40,17 @@ export const metadata: Metadata = {
   creator: "Cowgirl Beef ETX",
   publisher: "Cowgirl Beef ETX",
   robots: "index, follow",
-  viewport: "width=device-width, initial-scale=1",
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 
   // Open Graph for social media
   openGraph: {
@@ -46,7 +63,7 @@ export const metadata: Metadata = {
     siteName: "Cowgirl Beef ETX",
     images: [
       {
-        url: "/images/og-image.jpg", // You'll need to create this
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Cowgirl Beef ETX - Premium Grass-Fed Beef from Bullard, Texas",
@@ -62,7 +79,7 @@ export const metadata: Metadata = {
     title: "Cowgirl Beef ETX | Premium Grass-Fed Beef | Bullard, Texas",
     description:
       "Premium grass-fed beef raised by a cowgirl in Bullard, Texas. Pasture-raised, grain-finished cattle with no hormones or antibiotics.",
-    images: ["/images/twitter-card.jpg"], // You'll need to create this
+    images: ["/images/twitter-card.jpg"],
   },
 
   // Additional metadata
@@ -80,22 +97,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link
-          rel="icon"
-          type="image/png"
-          href="/favicon-96x96.png"
-          sizes="96x96"
-        />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
-        <link rel="manifest" href="/site.webmanifest" />
-      </head>
       <body
         className={`${galdeano.variable} ${instrumentSerif.variable} ${fragmentMono.variable} antialiased`}
       >

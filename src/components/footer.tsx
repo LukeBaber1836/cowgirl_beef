@@ -19,7 +19,7 @@ const socialLinks = [
 ];
 
 const legalLinks = [
-  { name: "Terms of Service", href: "/term-of-service" },
+  { name: "Terms of Service", href: "/terms-of-service" },
   { name: "Privacy", href: "/privacy" },
 ];
 

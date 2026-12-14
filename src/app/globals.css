@@ -157,6 +157,13 @@
   --tracking-widest: calc(var(--tracking-normal) + 0.1em);
 }
 
+/* Stop slide-in animations from creating sideways scroll on phones.
+   "clip" (not "hidden") keeps the sticky header working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   letter-spacing: var(--tracking-normal);
 }
