@@ -132,6 +132,7 @@ export default function CowQuotingWidget() {
               Select Package Size
             </h3>
             <Slider
+              aria-label="Package size"
               value={[selectedPackage]}
               onValueChange={(value) => setSelectedPackage(value[0])}
               max={2}
@@ -140,9 +141,17 @@ export default function CowQuotingWidget() {
               className="w-full mb-4"
             />
             <div className="flex justify-between text-md text-primary font-medium">
-              <span>1/4 Cow</span>
-              <span>1/2 Cow</span>
-              <span>Whole Cow</span>
+              {packageKeys.map((key, index) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={selectedPackage === index}
+                  onClick={() => setSelectedPackage(index)}
+                  className="cursor-pointer"
+                >
+                  {BEEF_PACKAGES[key].name}
+                </button>
+              ))}
             </div>
           </div>
         </motion.div>
@@ -160,7 +169,7 @@ export default function CowQuotingWidget() {
             damping: 25,
             delay: 0.3,
           }}
-          className="flex flex-col justify-center bg-primary text-background p-6 rounded-lg overflow-hidden"
+          className="relative flex flex-col justify-center bg-primary text-background p-6 rounded-lg overflow-hidden"
         >
           <AnimatePresence mode="popLayout">
             <div key={currentPackage.id}>
