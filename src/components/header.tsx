@@ -33,7 +33,7 @@ export default function Header() {
       <nav className="container mx-auto grid grid-cols-3 px-2">
         {/*Left - Menu  */}
         <section className="flex justify-start items-center col-span-1">
-          <Drawer direction="left">
+          <Drawer direction="left" autoFocus>
             <DrawerTrigger asChild>
               <button
                 type="button"
